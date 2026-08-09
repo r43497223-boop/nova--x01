@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA X-01 — Deep Space</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#01030a;color:#fff;font-family:Inter,Arial,sans-serif;overflow-x:hidden;cursor:none}
+#loader{position:fixed;inset:0;z-index:99;background:#01030a;display:grid;place-items:center;transition:opacity .8s,visibility .8s}.loaderBox{text-align:center}.loaderTitle{letter-spacing:8px;font-weight:900;font-size:22px}.bar{width:240px;height:2px;background:#ffffff18;margin:22px auto;overflow:hidden}.bar i{display:block;width:0;height:100%;background:#7fcfff;animation:load 2.4s ease forwards}@keyframes load{to{width:100%}}
+canvas{position:fixed;inset:0;z-index:0}.ui{position:relative;z-index:2}
+nav{position:fixed;top:0;left:0;width:100%;z-index:20;padding:22px 5%;display:flex;justify-content:space-between;background:linear-gradient(#01030add,transparent)}.logo{letter-spacing:5px;font-weight:900;font-size:13px}nav a{color:#fff;text-decoration:none;margin-left:24px;font-size:10px;letter-spacing:2px;opacity:.7}
+section{min-height:100vh;display:flex;align-items:center;padding:100px 8%}.hero{pointer-events:none}.heroText{max-width:650px}.eyebrow{font-size:10px;letter-spacing:5px;color:#83baff;margin-bottom:20px}h1{font-size:clamp(60px,10vw,140px);line-height:.82;letter-spacing:-8px;margin:0;text-shadow:0 0 50px #5baaff55}.hero p,.card p{color:#aab7cf;line-height:1.8}.hero p{max-width:520px;margin:28px 0}.btn{pointer-events:auto;display:inline-block;color:#fff;text-decoration:none;border:1px solid #ffffff30;border-radius:999px;padding:14px 21px;font-size:10px;letter-spacing:2px;background:#ffffff08;backdrop-filter:blur(10px);margin-right:7px;transition:.25s}.btn:hover{background:#ffffff18;transform:translateY(-3px)}
+#systems{justify-content:flex-end}.card{width:min(580px,100%);padding:35px;border:1px solid #ffffff18;border-radius:25px;background:#02050ddd;backdrop-filter:blur(14px);box-shadow:0 30px 100px #0009}.card h2{font-size:clamp(40px,6vw,74px);letter-spacing:-4px;margin:0 0 16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:25px}.stat{padding:16px;border:1px solid #ffffff12;border-radius:15px;background:#ffffff06}.stat b{font-size:21px;display:block}.stat small{font-size:9px;color:#7d8aa3;letter-spacing:1px}
+#mission{justify-content:center;text-align:center}#mission .card{width:min(760px,100%)}footer{padding:40px;text-align:center;position:relative;z-index:2;color:#627089;font-size:9px;letter-spacing:2px}
+#cursor{position:fixed;width:18px;height:18px;border:1px solid #b9e5ff;border-radius:50%;z-index:100;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen}.dot{position:fixed;width:4px;height:4px;background:#fff;border-radius:50%;z-index:100;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 0 14px #70cfff}
+#planetInfo{position:fixed;right:25px;top:50%;transform:translateY(-50%) translateX(30px);opacity:0;pointer-events:none;width:280px;padding:25px;border:1px solid #ffffff20;border-radius:20px;background:#02050ded;backdrop-filter:blur(18px);z-index:15;transition:.35s}.open{opacity:1!important;transform:translateY(-50%) translateX(0)!important;pointer-events:auto!important}#planetInfo h3{font-size:28px;margin:0 0 8px}.close{position:absolute;right:14px;top:10px;cursor:pointer;color:#aaa}
+.hint{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:8;color:#8491aa;font-size:9px;letter-spacing:3px}
+@media(max-width:700px){body{cursor:auto}.navlinks{display:none}section{padding:90px 6%}.stats{grid-template-columns:1fr}.hero{align-items:center}.card{padding:25px}#cursor,.dot{display:none}#planetInfo{left:6%;right:6%;width:auto}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="loaderBox"><div class="loaderTitle">NOVA X-01</div><div class="bar"><i></i></div><small>INITIALIZING DEEP SPACE SYSTEMS</small></div></div>
+<div id="cursor"></div><div class="dot"></div>
+<div id="planetInfo"><span class="close">×</span><div class="eyebrow">PLANET DATABASE</div><h3 id="pname">—</h3><p id="ptext">—</p></div>
+<canvas id="space"></canvas>
+<div class="ui">
+<nav><div class="logo">NOVA / X-01</div><div class="navlinks"><a href="#home">HOME</a><a href="#systems">SYSTEMS</a><a href="#mission">MISSION</a></div></nav>
+<section class="hero" id="home"><div class="heroText"><div class="eyebrow">DEEP SPACE EXPLORATION / 2089</div><h1>GO<br>BEYOND.</h1><p>The X-01 is an experimental deep-space craft. Move your cursor, click a planet and scroll to travel through the universe.</p><a class="btn" href="#systems">EXPLORE THE X-01 →</a><a class="btn" id="soundBtn">SOUND: ON</a></div></section>
+<section id="systems"><div class="card"><div class="eyebrow">01 / FLIGHT SYSTEMS</div><h2>Built for the unknown.</h2><p>Adaptive navigation, ion propulsion and a self-healing hull turn the X-01 into an interactive spacecraft experience.</p><div class="stats"><div class="stat"><b>0.92c</b><small>CRUISE</small></div><div class="stat"><b>4.8 AU</b><small>RANGE / HOUR</small></div><div class="stat"><b>∞</b><small>MISSION</small></div></div></div></section>
+<section id="mission"><div class="card"><div class="eyebrow">02 / MISSION CONTROL</div><h2>Find what's beyond.</h2><p>Click the glowing planets to scan them. Scroll to move the camera deeper into the galaxy.</p><a class="btn" href="#home">RETURN TO ORBIT ↑</a></div></section>
+<footer>NOVA X-01 • INTERACTIVE WEBGL EXPERIENCE</footer>
+<div class="hint">SCROLL TO TRAVEL • CLICK PLANETS TO SCAN</div>
+</div>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+const canvas=document.querySelector("#space"),scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x01030a,.0007);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,2500);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+
+scene.add(new THREE.AmbientLight(0x6d86aa,1.1));
+const light=new THREE.PointLight(0x8bc7ff,1900,700);light.position.set(12,8,15);scene.add(light);
+const redLight=new THREE.PointLight(0xff2858,900,180);redLight.position.set(-10,1,3);scene.add(redLight);
+
+// stars
+const sg=new THREE.BufferGeometry(),sp=new Float32Array(7000*3);
+for(let i=0;i<7000;i++){let r=35+Math.random()*650,a=Math.random()*Math.PI*2;sp[i*3]=Math.cos(a)*r;sp[i*3+1]=(Math.random()-.5)*320;sp[i*3+2]=Math.sin(a)*r}
+sg.setAttribute("position",new THREE.BufferAttribute(sp,3));
+const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.62,transparent:true,opacity:.8}));scene.add(stars);
+
+// ship
+const ship=new THREE.Group();ship.position.set(0,1,-3);scene.add(ship);
+const body=new THREE.MeshStandardMaterial({color:0x8e9dac,metalness:.9,roughness:.23});
+const dark=new THREE.MeshStandardMaterial({color:0x101722,metalness:.85,roughness:.25});
+const glow=new THREE.MeshBasicMaterial({color:0x57d3ff}), red=new THREE.MeshBasicMaterial({color:0xff315d});
+let hull=new THREE.Mesh(new THREE.CapsuleGeometry(1.15,4.2,8,32),body);hull.rotation.z=Math.PI/2;ship.add(hull);
+let nose=new THREE.Mesh(new THREE.ConeGeometry(1.08,2.3,48),dark);nose.rotation.z=-Math.PI/2;nose.position.x=3.05;ship.add(nose);
+let cockpit=new THREE.Mesh(new THREE.SphereGeometry(.82,32,20,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:0x15345f,metalness:.45,roughness:.08,transparent:true,opacity:.9}));cockpit.scale.set(1.55,.9,1.15);cockpit.position.set(.55,.75,0);ship.add(cockpit);
+for(const z of [1.45,-1.45]){let w=new THREE.Mesh(new THREE.BoxGeometry(2.8,.12,3.4),dark);w.position.set(-.4,-.15,z);w.rotation.x=z>0?-.18:.18;ship.add(w)}
+for(const z of [-.72,.72]){let e=new THREE.Mesh(new THREE.CylinderGeometry(.3,.42,1.15,24),dark);e.rotation.z=Math.PI/2;e.position.set(-2.35,z,0);ship.add(e);let g=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,.08,24),glow);g.rotation.z=Math.PI/2;g.position.set(-2.95,z,0);ship.add(g)}
+let trailGeo=new THREE.BufferGeometry(),tp=new Float32Array(800*3);
+for(let i=0;i<800;i++){tp[i*3]=-3-Math.random()*9;tp[i*3+1]=(Math.random()-.5)*1.2;tp[i*3+2]=(Math.random()-.5)*1.2}
+trailGeo.setAttribute("position",new THREE.BufferAttribute(tp,3));const trail=new THREE.Points(trailGeo,new THREE.PointsMaterial({color:0x52caff,size:.075,transparent:true,opacity:.7}));ship.add(trail);
+
+// clickable planets
+const planets=[],planetData=[
+ ["AURELIA","A blue ocean world with a thin atmosphere. Clicked planets open a scan report."],
+ ["VANTH","A volcanic moon glowing with unstable geothermal energy."],
+ ["LYRA","A frozen world surrounded by a luminous ring system."]
+];
+function makePlanet(i,pos,size,color){
+ const g=new THREE.Group();const m=new THREE.Mesh(new THREE.SphereGeometry(size,56,56),new THREE.MeshStandardMaterial({color,roughness:.75,emissive:color,emissiveIntensity:.06}));
+ g.add(m);g.position.set(...pos);g.userData={name:planetData[i][0],text:planetData[i][1]};scene.add(g);planets.push(g);return g;
+}
+const earth=makePlanet(0,[8,-2,-11],4.2,0x25569a);
+const moon=makePlanet(1,[-7,2,-12],1.15,0xa85c40);
+const lyra=makePlanet(2,[2,-5,-23],2.1,0x6d7fae);
+const ring=new THREE.Mesh(new THREE.RingGeometry(2.8,4,100),new THREE.MeshBasicMaterial({color:0x9ec7ff,transparent:true,opacity:.18,side:THREE.DoubleSide}));ring.rotation.x=1.1;ring.position.copy(lyra.position);scene.add(ring);
+
+// raycaster
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+addEventListener("pointermove",e=>{
+ mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight*2-1);
+ cursor.style.left=e.clientX+"px";cursor.style.top=e.clientY+"px";
+});
+addEventListener("click",e=>{
+ ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(planets,true)[0];
+ if(hit){let g=hit.object.parent;while(g&&!g.userData.name)g=g.parent;if(g)openPlanet(g)}
+});
+function openPlanet(g){document.querySelector("#pname").textContent=g.userData.name;document.querySelector("#ptext").textContent=g.userData.text;document.querySelector("#planetInfo").classList.add("open");beep(520,.12)}
+document.querySelector(".close").onclick=()=>document.querySelector("#planetInfo").classList.remove("open");
+
+// cursor
+const cursor=document.querySelector("#cursor"),dot=document.querySelector(".dot");
+let cx=innerWidth/2,cy=innerHeight/2;
+addEventListener("pointermove",e=>{cx=e.clientX;cy=e.clientY});
+function cursorLoop(){dot.style.left=cx+"px";dot.style.top=cy+"px";requestAnimationFrame(cursorLoop)}cursorLoop();
+
+// sound: generated WebAudio, starts after user gesture
+let audioOn=true,ctx=null;
+function beep(freq,dur){if(!audioOn)return;if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq;o.type="sine";g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+dur);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+dur+.02)}
+document.querySelector("#soundBtn").onclick=e=>{e.preventDefault();audioOn=!audioOn;e.currentTarget.textContent="SOUND: "+(audioOn?"ON":"OFF");if(audioOn)beep(660,.15)};
+
+// scroll camera travel
+let scrollProgress=0;
+addEventListener("scroll",()=>{scrollProgress=scrollY/(document.documentElement.scrollHeight-innerHeight||1)});
+let mx=0,my=0,tx=0,ty=0;
+addEventListener("pointermove",e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2});
+function animate(){
+ requestAnimationFrame(animate);const t=performance.now()*.001;
+ tx+=(mx-tx)*.03;ty+=(my-ty)*.03;
+ ship.rotation.y=tx*.35;ship.rotation.x=-ty*.16;ship.rotation.z=-tx*.1;
+ ship.position.x=tx*1.6;ship.position.y=1+Math.sin(t*.8)*.12;
+ trail.geometry.attributes.position.array.forEach((_,i)=>{});
+ for(let i=0;i<800;i++){tp[i*3]-=.13;if(tp[i*3]<-12)tp[i*3]=0}
+ trail.geometry.attributes.position.needsUpdate=true;
+ stars.rotation.y+=.00005;earth.rotation.y+=.0012;moon.rotation.y+=.002;lyra.rotation.y+=.0008;ring.rotation.z+=.0008;
+ // camera travels with scroll
+ const targetZ=20-scrollProgress*38;
+ camera.position.z+=(targetZ-camera.position.z)*.045;
+ camera.position.x+=(tx*3-camera.position.x)*.025;
+ camera.position.y+=(-ty*2-camera.position.y)*.025;
+ camera.lookAt(scrollProgress*2,0,-4-scrollProgress*12);
+ renderer.render(scene,camera);
+}
+addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+setTimeout(()=>{loader.style.opacity=0;loader.style.visibility="hidden";},2500);
+animate();
+</script>
+</body>
+</html>
